@@ -2,9 +2,3 @@
 *.js linguist-detectable=true
 *.html linguist-detectable=true
 *.css linguist-detectable=true
-# Development tools, not part of the software.
-tests/** linguist-detectable=false
-
-# Line endings: LF in the repository; the Windows script is checked out with CRLF.
-* text=auto eol=lf
-*.bat text eol=crlf
