@@ -1,0 +1,23 @@
+{
+  "name": "have-fun",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de perguntas e respostas multijogador para rede local",
+  "type": "module",
+  "main": "have_fun/server/index.js",
+  "scripts": {
+    "start": "node have_fun/server/index.js",
+    "check": "tsc -p tsconfig.server.json && tsc -p tsconfig.app.json",
+    "bots": "node tests/bot_players/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.9.3"
+  }
+}

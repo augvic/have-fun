@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Perguntas · Have Fun</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script src="/lang.js"></script>
+  <!-- Tema salvo aplicado antes de desenhar a página (senão "pisca" claro). Mesma chave do componente theme/. -->
+  <script>try { var s = localStorage.getItem('havefun_theme') || localStorage.getItem('jwfun_theme'); document.documentElement.setAttribute('data-theme', s === 'dark' ? 'dark' : 'light'); } catch (e) { /* sem storage */ }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    #app { max-width: 900px; padding-bottom: 40px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .tabs button { border: 3px solid var(--line); background: var(--input-bg); border-radius: 14px; padding: 12px 6px; cursor: pointer; font-weight: 600; transition: border-color .2s, background .2s, color .2s, transform .2s var(--spring); }
+    .tabs button:hover { transform: translateY(-2px); }
+    .tabs button.sel { border-color: var(--purple); background: var(--surface-3); color: var(--accent-ink); transform: scale(1.03); }
+    textarea { width: 100%; min-height: 90px; padding: 12px 14px; border: 3px solid var(--line); border-radius: 14px; background: var(--input-bg); font: inherit; font-size: 1.05rem; resize: vertical; outline: none; transition: border-color .2s, background .2s, box-shadow .2s; }
+    textarea:focus { border-color: var(--purple); background: var(--surface); box-shadow: 0 0 0 4px rgba(139,92,246,.15); }
+    .opt-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; animation: slideIn .3s var(--smooth) backwards; }
+    .opt-row .letter { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #fff; }
+    .opt-row input[type=radio] { width: 24px; height: 24px; accent-color: var(--green); flex: 0 0 24px; }
+    .opt-row input[type=text] { flex: 1; }
+    .field { animation: rise .3s var(--smooth) backwards; }
+    .hint { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat { background: var(--surface-2); border-radius: 14px; padding: 10px; text-align: center; animation: popBig .4s var(--spring) backwards; }
+    .stat:nth-child(2) { animation-delay: .08s; } .stat:nth-child(3) { animation-delay: .16s; } .stat:nth-child(4) { animation-delay: .24s; }
+    .stat b { display: block; font-size: 1.6rem; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+    .q-item { border-top: 2px solid var(--line); padding: 12px 0; display: flex; gap: 12px; animation: slideIn .35s var(--smooth) backwards; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
+    .q-item:first-child { border-top: 0; }
+    .q-item .body { flex: 1; min-width: 0; }
+    .q-item .text { font-weight: 600; font-size: 1.05rem; word-break: break-word; }
+    .q-item .det { font-size: .92rem; color: var(--muted); margin-top: 4px; word-break: break-word; }
+    .q-item .det .ok { color: var(--ok-ink); font-weight: 600; }
+    .q-item .acts { display: flex; flex-direction: column; gap: 8px; }
+    .list-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .modal.qmodal { max-width: 640px; }
+    .hint-num { background: var(--yellow); color: #3a2a00 !important; }
+    .hint-rows { margin-bottom: 8px; }
+    .modal .tabs button { padding: 10px 4px; font-size: .95rem; }
+    .preview { background: var(--surface-2); border-radius: 14px; padding: 12px; margin-top: 10px; font-size: 1.1rem; line-height: 2; }
+    .preview .blk { display: inline-block; min-width: 70px; border-bottom: 3px solid var(--purple); text-align: center; color: var(--accent-ink); font-weight: 600; animation: popBig .3s var(--spring); }
+    .type-fields { animation: rise .32s var(--smooth) .06s backwards; }
+    :is(.opt-row, .field, .stat, .q-item, .type-fields)[data-done] { animation: none; }
+    .view { animation: screenIn .4s var(--smooth); }
+    .view.out { animation: screenOut .28s ease-in forwards; }
+    .login { max-width: 420px; margin: 30px auto; text-align: center; }
+    .login .lock { font-size: 3.6rem; display: inline-block; animation: popBig .6s var(--spring) .15s backwards, float 2.4s ease-in-out 1s infinite; }
+    .login .err { color: var(--bad-ink); font-weight: 600; min-height: 1.4em; margin-top: 8px; }
+    .login.shake { animation: shake .4s ease; }
+    .logout { position: absolute; top: 12px; left: 0; }
+    @media (max-width: 600px) {
+      /* topo: Sair e tema numa linha acima do título */
+      .hero { padding-top: 58px; }
+      .hero .logout, .hero .theme-btn { top: 8px; }
+      .hero p { font-size: .9rem; }
+      /* contadores compactos */
+      .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stat { padding: 8px 6px; font-size: .85rem; }
+      .stat b { font-size: 1.3rem; }
+      /* barra de ações: título, Criar ocupando a linha toda, Exportar/Importar lado a lado */
+      .list-head { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .list-head h2 { grid-column: 1 / -1; }
+      .list-head .row { display: contents; }
+      #newBtn { grid-column: 1 / -1; width: 100%; padding: 14px; font-size: 1.1rem; }
+      .list-head .btn.sm { width: 100%; padding: 10px; }
+      .filters { grid-template-columns: 1fr; }
+      /* lista */
+      .q-item { flex-direction: column; gap: 8px; }
+      .q-item .acts { flex-direction: row; }
+      .q-item .acts .btn { flex: 1; }
+      /* modal */
+      .tabs { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .modal .tabs button { padding: 9px 4px; font-size: .9rem; }
+      .opt-row { gap: 6px; }
+      .opt-row .letter { width: 30px; height: 30px; flex-basis: 30px; }
+      .opt-row input[type=text] { min-width: 0; padding: 10px; }
+      .opt-row .btn.sm { padding: 6px 10px; }
+      textarea { min-height: 76px; }
+    }
+  </style>
+</head>
+<body data-page="admin">
+  <div id="app">
+    <header class="hero">
+      <button class="theme-btn" data-theme-toggle title="Alternar tema claro/escuro" aria-label="Alternar tema" data-i18n-attrs="title aria-label"></button>
+      <button class="btn sm ghost logout" id="logout" hidden data-i18n>Sair</button>
+      <h1>🛠️ <span data-i18n>Perguntas</span></h1><p><span data-i18n>Gerencie as perguntas e respostas do Have Fun</span> · <a href="/" data-i18n>ir para o jogo</a></p>
+    </header>
+    <form class="view" id="loginView" hidden>
+      <div class="card login" id="loginCard">
+        <div class="lock">🔒</div>
+        <h2 data-i18n>Área do administrador</h2>
+        <p class="muted" data-i18n>Digite a senha definida ao iniciar o servidor.</p>
+        <label for="password" style="text-align:left" data-i18n>Senha</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••••">
+        <div class="err" id="loginErr"></div>
+        <button class="btn big green" type="submit" id="loginBtn" data-i18n>Entrar</button>
+      </div>
+    </form>
+    <div class="view" id="main" hidden>
+    <div class="card"><div class="stats" id="stats"></div></div>
+    <div class="card">
+      <div class="list-head"><h2 style="margin:0" data-i18n>Cadastradas</h2>
+        <div class="row">
+          <button class="btn green" id="newBtn">➕ <span data-i18n>Criar pergunta</span></button>
+          <a class="btn sm purple" href="/api/admin/export" download>⬇ <span data-i18n>Exportar</span></a>
+          <label class="btn sm yellow" style="margin:0">⬆ <span data-i18n>Importar</span><input type="file" id="importFile" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="filters" style="margin-top:12px">
+        <input id="fSearch" placeholder="Buscar…" autocomplete="off" data-i18n-attrs="placeholder">
+        <select id="fType"><option value="" data-i18n>Todos os tipos</option><option value="multiple" data-i18n>Múltipla escolha</option><option value="complete" data-i18n>Complete a frase</option><option value="mimic" data-i18n>Imitação</option><option value="draw" data-i18n>Desenho</option></select>
+      </div>
+      <div id="list" style="margin-top:8px"></div>
+    </div>
+    </div>
+  </div>
+  <div id="modalRoot"></div>
+  <script type="module">import { App } from '/index.js'; new App(window).start();</script>
+</body>
+</html>

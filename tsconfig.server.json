@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["have_fun/server/**/*.js", "have_fun/translations/**/*.js", "have_fun/rules/**/*.js", "have_fun/entities/**/*.js", "tests/**/*.js"]
+}

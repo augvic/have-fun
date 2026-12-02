@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Versão "cheia" da logo (sem cantos transparentes) para o ícone da tela de início do iPhone:
+       o iOS arredonda os cantos sozinho e pintaria de preto qualquer área transparente. -->
+  <defs>
+    <linearGradient id="hf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".55" stop-color="#e0409a"/>
+      <stop offset="1" stop-color="#ff7a1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#hf-bg)"/>
+  <!-- mesmo desenho da logo, um pouco menor e centralizado (área segura do arredondamento) -->
+  <g transform="translate(32 32) scale(.86) translate(-32 -32)">
+    <path d="M17 15h30a9 9 0 0 1 9 9v15a9 9 0 0 1-9 9H31l-10 8.5V48h-4a9 9 0 0 1-9-9V24a9 9 0 0 1 9-9z" fill="#fff"/>
+    <circle cx="25.5" cy="28.5" r="3.2" fill="#1f1640"/>
+    <circle cx="38.5" cy="28.5" r="3.2" fill="#1f1640"/>
+    <path d="M23.5 35.5q8.5 7.5 17 0" fill="none" stroke="#1f1640" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

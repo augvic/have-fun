@@ -1,0 +1,13 @@
+# Dependências (instaladas pelo init.sh / init.bat ou npm install)
+node_modules/
+# Bancos de dados nunca entram no repositório: as perguntas ficam na pasta de dados do usuário
+# (ver README); cada instalação tem o seu banco, criado na 1ª execução com as perguntas de exemplo.
+*.db
+*.sqlite
+# Configurações locais de editor e do Claude
+.vscode
+.claude
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
