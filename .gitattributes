@@ -1,0 +1,9 @@
+# Line endings are normalized in the repository (LF); only the Windows script needs CRLF.
+* text=auto eol=lf
+
+# Languages used in the project
+*.js   text eol=lf   linguist-language=JavaScript
+*.html text eol=lf   linguist-language=HTML
+*.css  text eol=lf   linguist-language=CSS
+*.sh   text eol=lf   linguist-language=Shell
+*.bat  text eol=crlf linguist-language=Batchfile
